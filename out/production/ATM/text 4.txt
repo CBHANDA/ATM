@@ -1,0 +1,30 @@
+-- Create database
+CREATE DATABASE IF NOT EXISTS atm_simulation;
+USE atm_simulation;
+
+-- Create users table
+CREATE TABLE IF NOT EXISTS users (
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    phone_number VARCHAR(15) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    account_number VARCHAR(6) PRIMARY KEY,
+    pin VARCHAR(64) NOT NULL, -- For storing hashed PIN
+    date_of_birth DATE NOT NULL,
+    balance DECIMAL(15, 2) DEFAULT 0.00,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create transactions table (Bonus feature)
+CREATE TABLE IF NOT EXISTS transactions (
+    transaction_id INT AUTO_INCREMENT PRIMARY KEY,
+    account_number VARCHAR(6),
+    transaction_type ENUM('DEPOSIT', 'WITHDRAW', 'BALANCE_CHECK'),
+    amount DECIMAL(15, 2),
+    transaction_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (account_number) REFERENCES users(account_number)
+);
+
+-- Create index for faster lookups
+CREATE INDEX idx_account_number ON users(account_number);
+CREATE INDEX idx_email ON users(email);
